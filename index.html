@@ -51,6 +51,18 @@ function draw(t){
  }
  a.shadowBlur=0;
 }
+function loop(t){
+ draw(t);
+ s.clearRect(0,0,sw,sh);
+ for(const p of points){
+  p.y-=p.v*.12;if(p.y<0)p.y=sh;
+  s.globalAlpha=.22+.58*(.5+.5*Math.sin(t*.001+p.p));
+  s.fillStyle='#f5dfff';s.shadowBlur=8;s.shadowColor='#d7a8ff';
+  s.beginPath();s.arc(p.x,p.y,p.r,0,Math.PI*2);s.fill();
+ }
+ s.globalAlpha=1;s.shadowBlur=0;
+ requestAnimationFrame(loop);
+}
 function move(e){const r=art.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;}
 img.onload=()=>{resize();};img.src=src;addEventListener('resize',resize);art.addEventListener('pointermove',move,{passive:true});art.addEventListener('pointerleave',()=>{pointer.x=0;pointer.y=0;});document.getElementById('replay').onclick=()=>{pulse=1;art.animate([{transform:'scale(.97)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:800,easing:'ease-out'});};document.getElementById('wish').onclick=()=>{document.querySelector('.caption').textContent='✧ MAY YOUR WISHES FIND THEIR WAY ✧';};resize();requestAnimationFrame(loop);})();
 </script></body></html>
